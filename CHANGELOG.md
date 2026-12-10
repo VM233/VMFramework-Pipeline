@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.0.34] - 2026-12-10
+
+- Discover GamePrefab and project-tool types through VMCore's current Unity assembly listing.
+
 ## [3.0.33] - 2026-10-26
 
 - Reject non-Prefab GameItem types that the real runtime factory cannot create:

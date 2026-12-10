@@ -12,6 +12,7 @@ using UnityEngine.UIElements;
 using VMUnityAutomation.Editor;
 using VMFramework.Configuration;
 using VMFramework.Containers;
+using VMFramework.Core;
 using VMFramework.GameLogicArchitecture;
 using VMFramework.GameLogicArchitecture.Editor;
 using VMFramework.OdinExtensions;
@@ -402,7 +403,7 @@ namespace VMFramework.Pipeline.Editor
 
         internal static List<Type> GetGamePrefabTypes(bool includeAbstract)
         {
-            return AppDomain.CurrentDomain.GetAssemblies()
+            return AssemblyUtility.GetLoadedAssemblies()
                 .SelectMany(GetLoadableTypes)
                 .Where(type => typeof(IGamePrefab).IsAssignableFrom(type))
                 .Where(type => includeAbstract || (type.IsAbstract == false &&

@@ -9,6 +9,7 @@ using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 using VMUnityAutomation.Editor;
+using VMFramework.Core;
 using VMFramework.GameLogicArchitecture;
 using static VMFramework.Pipeline.Editor.VMFrameworkPipelineTools;
 using Object = UnityEngine.Object;
@@ -644,7 +645,7 @@ namespace VMFramework.Pipeline.Editor
             if (string.IsNullOrWhiteSpace(typeName)) return null;
             var direct = Type.GetType(typeName, false, true);
             if (direct != null) return direct;
-            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
+            foreach (var assembly in AssemblyUtility.GetLoadedAssemblies())
             {
                 var type = assembly.GetType(typeName, false, true) ??
                            GetLoadableTypes(assembly).FirstOrDefault(candidate =>
